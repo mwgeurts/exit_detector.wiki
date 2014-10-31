@@ -2,7 +2,7 @@
 
 A tool was developed to analyze static couch delivery of helical tomotherapy treatment plans and perform dose reconstruction to compare to the optimized patient dose.  The implementation and validation of the tool are presented.  Validation was performed by comparing the dose reconstruction results to ion chamber and IMRT quality assurance phantom measurements for original and intentionally modified treatment plans.  The comparison shows that the methods are accurate in predicting MLC delivery errors. Such a tool allows for comprehensive analysis of the MLC performance on a patient specific basis and its clinical significance, particularly for large field plans where conventional IMRT quality assurance methods are difficult and inconclusive.
 
-![](https://githhub.com/mwgeurts/exit_detector/blob/master/wiki/Transit_ui.png)
+![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_ui.png)
 
 ## Introduction
 
@@ -19,6 +19,9 @@ The proposed tool was designed around two commonly available methods for exporti
 The DICOM transit dose export feature is new in version 5.0 and enables the user to export the exit-detector response for calibration or patient procedures from the Operator or Planning Station in a DICOM RT Image format.  This approach offers several advantages: the DICOM object is easy to read into third party applications including MATLAB, the data is compressed by projection and therefore a reasonable size, no custom connection is required to the DAS server, and the data can be exported anytime after the treatment is completed (even after the next treatment has been initialized).
 
 Based on these inputs, a workflow was defined using as few steps as possible.  The workflow is illustrated in Figure 1.  After a treatment plan is reviewed by the physician, it is approved and the patient archived.  Following archival, a DQA plan is created using the standard technique.  It is typical at our clinic to develop DQA plans using the Delta4<sup>®</sup> PT diode array phantom (ScandiDos Incorporated, Uppsala, Sweden); however, for this tool it does not matter how a DQA plan is developed.
+
+![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_process.png)
+<b>Figure 1. Exit-detector IMRT QA workflow</b>
 
 Next, the TQA™ Daily QA procedure and a Static Couch DQA of the patient’s DQA plan is delivered on the treatment machine with the couch out of the bore.  One design goal of the proposed tool was to leverage Accuray Incorporated’s TQA Daily QA procedure for determination of all calibration parameters used by the analysis algorithm.  Because this procedure is already run daily as part of morning warm-up, this tool does not require any additional procedures to be delivered to “fine tune” the algorithm.
 
@@ -40,11 +43,23 @@ The above equation can therefore be solved for the leaf fluence error *E*, as sh
 
 The parameters *S*, *B*, and *LSF* are extracted from the TQA Daily QA module. As shown in Figure 2, the Daily QA procedure uses a dynamic MLC procedure.  Up through projection 2399, all MLC leaves are open and the jaws are open to (-2.4 cm, +2.4 cm), also referred to as J48.   By extracting the exit detector channel response between projections 1000-2000 and dividing by the expected fluence distribution for the same field size, the channel sensitivity can be determined.  An example is shown in Figure 3, where the expected fluence is derived from the TomoTherapy TP+1 dynamic jaw gold standard beam model.
 
+![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_dailyqa.png)
+<b>Figure 2. TQA Daily QA module exit detector response</b>
+
 Next, between projections 5400-5699 only the odd MLC leaves are open, and between projections 5700-5999 only even leaves are open.  This data can be used to define a map of MLC leaf to the exit detector channel that yields the maximum signal.  Figure 4 shows the superimposed even and odd leaf profiles superimposed and the resulting leaf to channel map.  Because the Daily QA procedure includes gantry rotation, this mapping can also be determined as a function of gantry position.  However, for simplicity only the mean channel is used in the proposed algorithm.  Once a leaf channel map is determined, the signal for each leaf can be extracted from the exit-detector response R.
+
+![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_sensitivity.png)
+<b>Figure 3. Comparison of expected and measured exit detector response (left) and the resulting channel sensitivity (right)</b>
 
 From projection 6000 through 6599, banks of eight leaves are sequentially opened with different amounts of modulation.  All other leaves remain closed.  Using the edge of each open leaf bank, the LSF can be determined by measuring the detector response for an open leaf relative to nearby closed leaves.  The result is shown in Figure 5, where the response for ten adjacent closed leaves have has been measured.  The LSF is considered to be symmetric; therefore prior to calculating the discrete Fourier Transform, the LSF is mirrored and zero-padded to 64 leaves such that it is the same length as the number of MLC leaves in the measured exit-detector response R.
 
+![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_leafmap.png)
+<b>Figure 4. Even/odd leaf detector response by channel (left) and map of exit-detector channel to MLC leaf (right)</b>
+
 Finally, the background signal B can be measured using the same projections from the Daily QA response as used for LSF determination by measuring the exit detector signal under the closed leaves further away (i.e., greater than ten leaves) from an open leaf.  The background signal is comprised of electronics leakage (dark current), radiation leakage through the MLC leaves, and scatter from other parts of the TomoTherapy system.
+
+![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_lsf.png)
+<b>Figure 5. Example Leaf Spread Function (left) and discrete Fourier Transform (right)</b>
 
 ### Planned Fluence Retrieval
 
@@ -77,6 +92,9 @@ Using the above parameters, the binary file of leaf events can be read and conve
 ### Fluence Difference Calculation 
 
 The final steps in calculating the fluence difference <i>E</i> for each leaf event is to deliver, DICOM export, and read in the Static Couch exit detector data.  Using the exit detector channel to MLC leaf map determined from the Daily QA run (Figure 4), the measured response R can be extracted.  The planned fluence <i>F</i>, de-convolution (bracketed term in the final equation above) of the measured response <i>R</i>, and difference <i>E</i> are illustrated in sinogram form (a 2D array of leaf vs. projection) for an example head and neck case in Figure 6. 
+
+![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_fluencecomparison.png)
+<b>Figure 6. Planned (top) and de-convolved measured fluence (middle) relative to a leaf fully open, and fluence difference (bottom)</b>
 
 ### Dose Calculation
 
@@ -151,6 +169,9 @@ To compute gamma, the reference image is linearly interpolated to a resolution t
 
 Figure 7 illustrates the adjusted dose, dose difference (from reference), and 3%/3mm global gamma index for an example head and neck plan on a transverse slice through the PTV at the base of tongue.  The maximum and minimum dose differences and gamma values are listed in the figure, and where within 2.0% and 0.6, respectively.  A full evaluation of results is presented under the Results section.
 
+![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_gamma.png)
+<b>Figure 7. Adjusted dose (left), dose difference (middle), and 3%/3mm gamma index (right) for an example head and neck case</b>
+
 ### Validation 
 
 To evaluate the accuracy of this tool, several tests were designed to compare the results of the tool in three areas: ability to measure intentional sinogram differences, absolute dose similarity to ion chamber measurements, and similarity in gamma analysis metrics to existing IMRT QA systems.
@@ -198,6 +219,9 @@ Table 7 summarizes the comparison between the planned fluence and exit detector-
 | Plan_03 | -0.28% ± 1.33%  | 0.10% ± 1.69% | 0.37% ± 2.17% | -0.69 ± 3.34% | -0.86% ± 2.82% |
 | Plan_05 | -0.62% ± 1.96% | -0.53% ± 1.45% | -0.40% ± 2.74% | -0.62% ± 2.64% | -1.17% ± 2.42% |
 
+![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_leaf42openfluence.png)
+<b>Figure 8. TomoPhant Plan_01 unmodified fluence (top), modified fluence with leaf 42 open (middle), and Static Couch QA de-convolved measured fluence (bottom)</b>
+
 Next, Table 8 summarizes the comparison between the a priori planned dose and a posteriori adjusted dose computed by the tool.  In the first column, the unmodified plan exit detected-based adjusted dose is compared to the original planned dose.  In each remaining column, the modified exit detector-based adjusted dose is compared to the original planned dose re-calculated given the known plan modification.  An example of the transverse planar doses through the target for the Plan_01 leaf 42 open test, and associated gamma index, is shown in Figure 9.  If the tool could perfectly predict the intentional modification, these dose volumes would be identical.  The gamma pass rate for all voxels greater than 20% of the maximum dose is reported for each comparison, using a global 3%/3mm criterion. 
 
 <b>Table 8. 3%/3mm global gamma pass rate between modified planned dose and adjusted dose</b>
@@ -207,6 +231,9 @@ Next, Table 8 summarizes the comparison between the a priori planned dose and a 
 | Plan_01 | 100.0% | 99.1% | 99.1% | 98.9% | 97.3% |
 | Plan_03 | 100.0% | 98.7% | 97.2% | 98.1% | 96.6% |
 | Plan_05 | 100.0% | 99.2% | 98.6% | 97.6% | 96.8% |
+
+![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_leaf42opendose.png)
+<b>Figure 9. A priori planned dose with leaf 42 open (left), a posteriori adjusted dose (middle), and 3%/3mm gamma for Plan_01</b>
 
 Table 9 lists the difference between the adjusted dose reported by the tool and ion chamber measurements for each unmodified TomoPhant plan.  Each column represents a different ion chamber placed at different IEC-x positions along the mid-plane of the phantom.  These ion chamber positions are identical to the standard ion chamber positions used during TomoTherapy Treatment System commissioning.  Positions between -1.5 cm and +10 cm are within the target, while the others are in low dose regions.
 

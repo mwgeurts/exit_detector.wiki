@@ -209,7 +209,7 @@ Finally, several test cases representative of the types of patients commonly tre
 
 ## Results 
 
-Table 7 summarizes the comparison between the planned fluence and exit detector-based de-convolved measured fluence for each TomoPhant plan modification.  In the first column, the unmodified plan exit detector fluence was compared to the machine agnostic planned fluence from the patient archive.  The mean and standard deviation difference across all open leaves/projections is reported.  In each remaining column, the modified exit detector result was compared to the machine agnostic fluence with the same modification applied (leaf 32/42 open, 2/4% random reduction in leaf open times) as during plan delivery. In addition, a graphical comparison for the leaf 42 open test plan is provided in Figure 8.  
+Table 7 summarizes the comparison between the planned fluence and exit detector-based de-convolved measured fluence for each TomoPhant plan modification.  In the first column, the unmodified plan exit detector fluence was compared to the machine agnostic planned fluence from the patient archive.  The mean and standard deviation difference across all open leaves/projections is reported.  In each remaining column, the modified exit detector result was compared to the machine agnostic fluence with the same modification applied (leaf 32/42 open, 2/4% random reduction in leaf open times) as during plan delivery.
 
 <b>Table 7. Difference between modified planned fluence and de-convolved measured fluence (mean ± standard deviation)</b>
 
@@ -219,10 +219,12 @@ Table 7 summarizes the comparison between the planned fluence and exit detector-
 | Plan_03 | -0.28% ± 1.33%  | 0.10% ± 1.69% | 0.37% ± 2.17% | -0.69 ± 3.34% | -0.86% ± 2.82% |
 | Plan_05 | -0.62% ± 1.96% | -0.53% ± 1.45% | -0.40% ± 2.74% | -0.62% ± 2.64% | -1.17% ± 2.42% |
 
+In addition, a graphical comparison for the leaf 42 open test plan is provided in Figure 8.  
+
 ![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_leaf42openfluence.png)
 <b>Figure 8. TomoPhant Plan_01 unmodified fluence (top), modified fluence with leaf 42 open (middle), and Static Couch QA de-convolved measured fluence (bottom)</b>
 
-Next, Table 8 summarizes the comparison between the a priori planned dose and a posteriori adjusted dose computed by the tool.  In the first column, the unmodified plan exit detected-based adjusted dose is compared to the original planned dose.  In each remaining column, the modified exit detector-based adjusted dose is compared to the original planned dose re-calculated given the known plan modification.  An example of the transverse planar doses through the target for the Plan_01 leaf 42 open test, and associated gamma index, is shown in Figure 9.  If the tool could perfectly predict the intentional modification, these dose volumes would be identical.  The gamma pass rate for all voxels greater than 20% of the maximum dose is reported for each comparison, using a global 3%/3mm criterion. 
+Next, Table 8 summarizes the comparison between the a priori planned dose and a posteriori adjusted dose computed by the tool.  In the first column, the unmodified plan exit detected-based adjusted dose is compared to the original planned dose.  In each remaining column, the modified exit detector-based adjusted dose is compared to the original planned dose re-calculated given the known plan modification. 
 
 <b>Table 8. 3%/3mm global gamma pass rate between modified planned dose and adjusted dose</b>
 
@@ -231,6 +233,8 @@ Next, Table 8 summarizes the comparison between the a priori planned dose and a 
 | Plan_01 | 100.0% | 99.1% | 99.1% | 98.9% | 97.3% |
 | Plan_03 | 100.0% | 98.7% | 97.2% | 98.1% | 96.6% |
 | Plan_05 | 100.0% | 99.2% | 98.6% | 97.6% | 96.8% |
+
+An example of the transverse planar doses through the target for the Plan_01 leaf 42 open test, and associated gamma index, is shown in Figure 9.  If the tool could perfectly predict the intentional modification, these dose volumes would be identical.  The gamma pass rate for all voxels greater than 20% of the maximum dose is reported for each comparison, using a global 3%/3mm criterion. 
 
 ![](https://github.com/mwgeurts/exit_detector/blob/master/wiki/Transit_leaf42opendose.png)
 <b>Figure 9. A priori planned dose with leaf 42 open (left), a posteriori adjusted dose (middle), and 3%/3mm gamma for Plan_01</b>

@@ -24,13 +24,19 @@ Finally, the last step involves exporting the Daily QA and Static Couch DQA exit
 
 ### Exit Detector Fluence Computation 
 
-Leveraging concepts previously investigated by other authors, a simple hypothesis was defined, whereas the exit-detector response <i>R</i> for a given MLC leaf is comprised of a convolution of two components, namely the expected fluence (decomposed into the expected fluence <i>F</i> plus a delivery error <i>E</i> multiplied by an exit-detector sensitivity <i>S</i> calibration factor) and a leaf spread function <i>LSF</i>, plus a background signal <i>B</i>, as shown in the following equation:
+Leveraging concepts previously investigated by other authors, a simple hypothesis was defined, whereas the exit-detector response *R(leaf)* for a given MLC leaf is comprised of a convolution of two components, namely the expected fluence (decomposed into the expected fluence *F(leaf)* plus a delivery error *E(leaf)* multiplied by an exit-detector sensitivity *S(leaf)* calibration factor) and a leaf spread function *LSF*, plus a background signal *B*, as shown in the following equation:
 
-Because the LSF is assumed to be independent of MLC leaf, the convolution can be reduced to the multiplication of discrete Fourier Transforms according to the convolution theorem, as shown in the following equation:
+*R = S (F + E) &otimes; LSF + B*
 
-The above equation can therefore be solved for the leaf fluence error <i>E</i>, as shown in the equation below:
+Because *LSF* is assumed to be independent of MLC leaf, the convolution can be reduced to the multiplication of discrete Fourier Transforms according to the convolution theorem, as shown in the following equation:
 
-The parameters <i>S</i>, <i>B</i>, and <i>LSF</i> are extracted from the TQA Daily QA module. As shown in Figure 2, the Daily QA procedure uses a dynamic MLC procedure.  Up through projection 2399, all MLC leaves are open and the jaws are open to (-2.4 cm, +2.4 cm), also referred to as J48.   By extracting the exit detector channel response between projections 1000-2000 and dividing by the expected fluence distribution for the same field size, the channel sensitivity can be determined.  An example is shown in Figure 3, where the expected fluence is derived from the TomoTherapy TP+1 dynamic jaw gold standard beam model.
+*FT(R - B) = FT(S(F + E)) &bull; FT(LSF)*
+
+The above equation can therefore be solved for the leaf fluence error *E*, as shown in the equation below:
+
+*E = IFT(FT(R - B) / FT(LSF)) / S - F*
+
+The parameters *S*, *B*, and *LSF* are extracted from the TQA Daily QA module. As shown in Figure 2, the Daily QA procedure uses a dynamic MLC procedure.  Up through projection 2399, all MLC leaves are open and the jaws are open to (-2.4 cm, +2.4 cm), also referred to as J48.   By extracting the exit detector channel response between projections 1000-2000 and dividing by the expected fluence distribution for the same field size, the channel sensitivity can be determined.  An example is shown in Figure 3, where the expected fluence is derived from the TomoTherapy TP+1 dynamic jaw gold standard beam model.
 
 Next, between projections 5400-5699 only the odd MLC leaves are open, and between projections 5700-5999 only even leaves are open.  This data can be used to define a map of MLC leaf to the exit detector channel that yields the maximum signal.  Figure 4 shows the superimposed even and odd leaf profiles superimposed and the resulting leaf to channel map.  Because the Daily QA procedure includes gantry rotation, this mapping can also be determined as a function of gantry position.  However, for simplicity only the mean channel is used in the proposed algorithm.  Once a leaf channel map is determined, the signal for each leaf can be extracted from the exit-detector response R.
 

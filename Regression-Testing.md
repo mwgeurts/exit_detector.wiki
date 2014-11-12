@@ -21,25 +21,27 @@ The principal features of the Exit Detector Analysis tool have been tested betwe
 
 <sup>1</sup>With `handles.shiftGold = 0;` set in `ExitDetector()`
 
-## Daily QA Test Procedure
+## Regression Test Procedures
+
+### Daily QA Test Procedure
 
 
-## Auto-Select Delivery Plan Test Procedure
+### Auto-Select Delivery Plan Test Procedure
 
 
-## Projection Auto-Alignment Test Procedure
+### Projection Auto-Alignment Test Procedure
 
 
-## Calculate Sonogram Difference Test Procedure
+### Calculate Sonogram Difference Test Procedure
 
 
-## Dynamic Jaw Compensation Test Procedure
+### Dynamic Jaw Compensation Test Procedure
 
 
-## Dose Calculation Test Procedure
+### Dose Calculation Test Procedure
 
 
-## DVH Calculation Test Procedure
+### DVH Calculation Test Procedure
 
 
 ## Gamma Calculation Test Procedure

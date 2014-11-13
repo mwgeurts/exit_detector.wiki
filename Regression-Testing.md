@@ -2,13 +2,15 @@ The principal features of the Exit Detector Analysis tool have been tested betwe
 
 ## Head and Neck Test Results
 
-* Daily QA File: ~/Test_Data/Daily_QA_2.dcm
-* Daily QA Delivery/Series UID: 1.2.826.0.1.3680043.2.200.542995562.839.95757.2832
-* Patient XML: ~/Test_Data/Patient_0001/0001_patient.xml
-* Static Couch QA UID: 
-* Plan UID:
-* Fluence UID:
-* Machine Agnostic UID:
+| Test Case | Value |
+|-----------|-------|
+| Daily QA File | ~/Test_Data/Daily_QA_2.dcm |
+| Daily QA Delivery/Series UID | 1.2.826.0.1.3680043.2.200.542995562.839.95757.2832 |
+| Patient XML | ~/Test_Data/Patient_0001/0001_patient.xml |
+| Static Couch QA UID |  |
+| Plan UID |  |
+| Fluence UID |  |
+| Machine Agnostic UID |  |
 
 | Test | Version 1.0.2 | Version 1.1.0 |
 |------|---------------|---------------|

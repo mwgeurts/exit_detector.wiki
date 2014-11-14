@@ -62,7 +62,7 @@ The principal features of the Exit Detector Analysis tool have been tested betwe
 | Report Prints Successfully |  | Yes |
 | Report Print Time |  | 3.78 sec |
 
-<sup>1</sup>Timing performed with channel calibration auto-shift enabled
+<sup>1</sup>In Version 1.1.0 and later, timing is performed with channel calibration auto-shift enabled
 
 <sup>2</sup>Issue #12 Mean LOT bug was fixed in Version 1.1.0 and later, resulting in corrected LOT and LOT Error calculations
 

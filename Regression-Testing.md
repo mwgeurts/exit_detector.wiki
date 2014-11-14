@@ -72,6 +72,70 @@ The principal features of the Exit Detector Analysis tool have been tested betwe
 
 <sup>5</sup>To achieve exactly identical gamma index calculation to Version 1.0.2 and earlier, restrict search was enabled and the resolution was reduced from 20 (default) to 5.  In all comparisons from Version 1.1.0 on, the results (and timing) are compared using the default values.
 
+## Total Skin Results
+
+| Input Data | Value |
+|-----------|-------|
+| Daily QA File | ~/Test_Data/TQA Daily QA 488/ZZZZZ TQA Daily QA_patient.xml |
+| Daily QA Delivery/Series UID | 1.2.826.0.1.3680043.2.200.83267752.262.31335.38 |
+| Patient XML | ~/Test_Data/Patient_0002/0002_patient.xml |
+| Transit Dose DICOM File | ~/Test_Data/Static_Couch_QA_0002.dcm |
+| Static Couch QA UID | 1.2.826.0.1.3680043.2.200.132717236.884.98494.2319 |
+| Plan UID | 1.2.826.0.1.3680043.2.200.1568570570.23.11068.38 |
+| Fluence UID | 1.2.826.0.1.3680043.2.200.4193658.752.95819.445 |
+| Machine Agnostic UID | 1.2.826.0.1.3680043.2.200.116093158.696.29181.657 |
+
+| Test | Version 1.0.2 | Version 1.1.0 |
+|------|---------------|---------------|
+| Daily QA File Loads Successfully | Yes | Yes |
+| Leaf Map Identical | Yes | Yes |
+| Unshifted Channel Calibration Identical | Yes | Yes |
+| Shifted Channel Calibration Identical |   | Yes |
+| LSF Identical | Yes | Yes |
+| Background Identical | Yes | Yes |
+| Daily QA Load Time | 2.97 sec | 1.91 sec<sup>1</sup> |
+| Patient Plan Loads Successfully | Yes | Yes |
+| Patient Plan Load Time | 2.14 sec | 0.875 sec |
+| Static couch QA DICOM Data Loads Successfully | Yes | Yes |
+| Auto-Selection Chooses Identical Delivery Plan | Yes | Yes |
+| Auto-Selection Time | 7.95 sec | 7.82 sec |
+| De-convolved Exit Detector Data Identical | Yes | Yes |
+| Sinogram Difference Array Identical | Yes | Yes |
+| Sinogram Difference Statistics Identical | Yes<sup>2</sup> | Yes |
+| Sinogram Difference Plots Identical | Yes | Yes |
+| Deconvolution/Difference Calculation Time | 0.062 sec | 0.062 sec |
+| Dynamic Jaw Compensation Identical |  | Yes |
+| Remote Computation Server Execution Successful | Yes | Yes |
+| Remote Computation Server Execution Time | 179 sec | 61.5 sec |
+| Local Computation Execution Successful |  | Yes |
+| Dose Calculation Image Identical | Yes | Yes<sup>3</sup> |
+| Dose Difference Image Identical | Yes | Yes |
+| Structures Load Successfully |  | Yes |
+| Structure Load Time |  | 10.37 sec |
+| Structure Visualization Identical |  | Yes |
+| Structure Volumes Identical |  | Yes |
+| Structure DVHs Identical |  | Yes |
+| Structure DVH Computation Time |  | 16.8 sec |
+| Structure Dx/Vx Values Identical |  | Yes |
+| Structure Dx/Vx Computation Time |  | 0.173 sec |
+| Gamma Computation Successful | Yes | Yes |
+| Gamma Computation Time | 84.5<sup>4</sup> | 81.4 sec |
+| Gamma Index Array Identical | Yes | Yes<sup>5</sup> |
+| Gamma Statistics Identical | Yes | Yes<sup>5</sup> |
+| Gamma Histogram Identical | Yes | Yes<sup>5</sup> |
+| Report Prints Successfully |  | Yes |
+| Report Print Time |  | 3.82 sec |
+
+<sup>1</sup>In Version 1.1.0 and later, timing is performed with channel calibration auto-shift enabled
+
+<sup>2</sup>Issue #12 Mean LOT bug was fixed in Version 1.1.0 and later, resulting in corrected LOT and LOT Error calculations
+
+<sup>3</sup>To achieve exactly identical dose calculation to Version 1.0.2 and earlier, super sampling and azimuthal angles were set back to dose calculator defaults, and the reference dose was calculated as well. When modified, only small (<1% local) dose differences were observed for the range of cases tested.  In all comparisons from Version 1.1.0 on, the results (and timing) are compared using the default values.
+
+<sup>4</sup>Gamma index computation was computed with Parallel Computing enabled and 3 worker processes.
+
+<sup>5</sup>To achieve exactly identical gamma index calculation to Version 1.0.2 and earlier, restrict search was enabled and the resolution was reduced from 20 (default) to 5.  In all comparisons from Version 1.1.0 on, the results (and timing) are compared using the default values.
+
 ## Regression Test Procedures
 
 The following test procedures document how the above regression results were acquired.  Notes are provided where different versions require different steps.

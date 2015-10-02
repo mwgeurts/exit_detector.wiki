@@ -12,6 +12,7 @@
 * [[Results]]
 * [[Discussion]]
 * [[Conclusion]]
+* [[References]]
 * [[Computational Methods]]
 * [[Sample Procedure]]
 

@@ -1,11 +1,11 @@
-###General Information
+### General Information
 
 * [[Home]]
 * [[Installation and Use]]
 * [[Software Compatibility]]
 * [[Troubleshooting]]
 
-###For Physicists
+### For Physicists
 
 * [[Introduction]]
 * [[Methods]]
@@ -16,6 +16,6 @@
 * [[Computational Methods]]
 * [[Sample Procedure]]
 
-###For Developers
+### For Developers
 
 * [[Unit Testing]]

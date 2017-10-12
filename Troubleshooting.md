@@ -2,4 +2,4 @@ This application records key input parameters and results to a log.txt file usin
 
 ## Known Issues
 
-* [Exit detector sinogram appears corrupted for TomoDirect plans](https://github.com/mwgeurts/exit_detector/issues/56). The exit detector data for some TomoDirect plans does not load correctly. The resulting sinogram difference plots will appear grossly different. This issue is under active investigation.
+* [Exit detector sinogram appears corrupted for TomoDirect plans](https://github.com/mwgeurts/exit_detector/issues/56)<br>The exit detector data for some TomoDirect plans does not load correctly. The resulting sinogram difference plots will appear grossly different. This issue is under active investigation.

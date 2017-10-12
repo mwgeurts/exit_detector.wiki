@@ -1,0 +1,5 @@
+This application records key input parameters and results to a log.txt file using the `Event()` function. The log is the most important route to troubleshooting errors encountered by this software.  The author can also be contacted using the information above. New issues can be submitted by users to the [Issues List](https://github.com/mwgeurts/exit_detector/issues). Refer to the license file for a full description of the limitations on liability when using or this software or its components.
+
+## Known Issues
+
+* [Exit detector sinogram appears corrupted for TomoDirect plans](https://github.com/mwgeurts/exit_detector/issues/56). The exit detector data for some TomoDirect plans does not load correctly. The resulting sinogram difference plots will appear grossly different. This issue is under active investigation.

@@ -147,9 +147,25 @@ To mitigate any potential systematic error between the standalone dose calculato
 
 ## Gamma Calculation 
 
-Following dose calculation, the last step in analysis is to compare the reference and adjusted dose images using a gamma index<sup>[24]</sup>.  The tool is capable of using user-provided difference and distance to agreement criteria, but defaults to 3%/3 mm.  Furthermore, the tool defaults to using a <i>global</i> gamma index, where the difference criterion is relative to the maximum dose.  An option exists to compute a <i>local</i> gamma index, where the difference criterion is relative to the reference dose at each voxel it is computed.  There is also a default threshold parameter of 20% (of the maximum dose), below which gamma is not computed or included in histogram computation.
+Following dose calculation, the last step in analysis is to compare the reference and adjusted dose images using a gamma index.  The tool is capable of using user-provided difference and distance to agreement criteria, but defaults to 3%/3 mm.  Furthermore, the tool defaults to using a <i>global</i> gamma index, where the difference criterion is relative to the maximum dose.  An option exists to compute a <i>local</i> gamma index, where the difference criterion is relative to the reference dose at each voxel it is computed.  There is also a default threshold parameter of 20% (of the maximum dose), below which gamma is not computed or included in histogram computation.
 
 To compute gamma, the reference image is linearly interpolated to a resolution three times the distance to agreement criterion.  Along each axis (x,y,z), the gamma index is computed for each reference dose voxel by searching for the minimum gamma value within twice the distance to agreement criterion within the interpolated reference image.  Constraining the search significantly improves computation time, but restricts the maximum realistic gamma value to 2. 
+
+Gamma computation is based on the formalism presented by D. A. Low et. al., [A technique for the quantitative evaluation of dose distributions.](http://www.ncbi.nlm.nih.gov/pubmed/9608475), Med Phys. 1998 May; 25(5): 656-61 <sup>[24]</sup>.  In this formalism, the Gamma quality index *&gamma;* is defined as follows for each point in measured dose/response volume *Rm* given the reference dose/response volume *Rc*:
+
+*&gamma; = min{&Gamma;(Rm,Rc}&forall;{Rc}*
+
+where:
+
+*&Gamma; = &radic; (r^2(Rm,Rc)/&Delta;dM^2 + &delta;^2(Rm,Rc)/&Delta;DM^2)*,
+
+*r(Rm,Rc) = | Rc - Rm |*,
+
+*&delta;(Rm,Rc) = Dc(Rc) - Dm(Rm)*,
+
+*Dc(Rc)* and *Dm(Rm)* represent the reference and measured doses at each *Rc* and *Rm*, respectively, and
+
+*&Delta;dM* and *&Delta;DM* represent the absolute and Distance To Agreement Gamma criterion (by default 3%/3mm), respectively.  
 
 Figure 7 illustrates the adjusted dose, dose difference (from reference), and 3%/3mm global gamma index for an example head and neck plan on a transverse slice through the PTV at the base of tongue.  The maximum and minimum dose differences and gamma values are listed in the figure, and where within 2.0% and 0.6, respectively.  A full evaluation of results is presented under the Results section.
 

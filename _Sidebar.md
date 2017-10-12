@@ -12,7 +12,6 @@
 * [[Results]]
 * [[Discussion]]
 * [[References]]
-* [[Computational Methods]]
 * [[Sample Procedure]]
 
 ### For Developers
